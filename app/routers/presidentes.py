@@ -17,19 +17,20 @@ router = APIRouter(tags=["Presidentes de México"])
 @router.get("/presidentes", response_class=HTMLResponse)
 async def presidentes_index(request: Request):
     """Listado cronológico de Presidentes de México (1988–2030)."""
-    presidentes = get_presidentes_list()
-    semaforo = get_semaforo_definiciones()
     return templates.TemplateResponse(
         request=request,
-        name="presidentes.html",
+        name="portal.html",
         context={
-            "presidentes": presidentes,
-            "semaforo": semaforo,
             "seo": {
                 "title": f"Presidentes de México (1988–2030) — {settings.APP_NAME}",
                 "description": "Dossier histórico y verificable de Presidentes de México (1988–2030).",
                 "canonical": "/presidentes",
             },
+            "initial_view": "presidentes",
+            "initial_slug": "",
+            "initial_leg": 66,
+            "initial_category": "todos",
+            "initial_sub": "",
         },
     )
 
@@ -40,18 +41,20 @@ async def presidente_detalle_view(request: Request, slug: str):
     presidente = get_presidente_by_slug(slug)
     if not presidente:
         raise HTTPException(status_code=404, detail="Presidente no encontrado")
-    semaforo = get_semaforo_definiciones()
     return templates.TemplateResponse(
         request=request,
-        name="presidente_detalle.html",
+        name="portal.html",
         context={
-            "pres": presidente,
-            "semaforo": semaforo,
             "seo": {
                 "title": f"{presidente['nombre_completo']} ({presidente['periodo']}) — {settings.APP_NAME}",
                 "description": f"Dossier de {presidente['nombre_completo']}: trayectoria y fuentes oficiales.",
                 "canonical": f"/presidentes/{presidente['slug']}",
             },
+            "initial_view": "presidentes",
+            "initial_slug": presidente["slug"],
+            "initial_leg": 66,
+            "initial_category": "presidente",
+            "initial_sub": "",
         },
     )
 
@@ -60,7 +63,8 @@ async def presidente_detalle_view(request: Request, slug: str):
 async def api_presidentes_list():
     """API JSON: Lista de presidentes con métricas y enlaces."""
     items = get_presidentes_list()
-    return {"ok": True, "total": len(items), "presidentes": items}
+    semaforo = get_semaforo_definiciones()
+    return {"ok": True, "total": len(items), "semaforo": semaforo, "presidentes": items}
 
 
 @router.get("/api/presidentes/{slug}", response_class=JSONResponse)
@@ -69,4 +73,5 @@ async def api_presidente_detalle(slug: str):
     presidente = get_presidente_by_slug(slug)
     if not presidente:
         raise HTTPException(status_code=404, detail="Presidente no encontrado")
-    return {"ok": True, "presidente": presidente}
+    semaforo = get_semaforo_definiciones()
+    return {"ok": True, "semaforo": semaforo, "presidente": presidente}

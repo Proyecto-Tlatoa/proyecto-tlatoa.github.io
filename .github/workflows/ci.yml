@@ -44,6 +44,7 @@ jobs:
         run: |
           python3 tools/build_mobile_db.py
           python3 tools/build_pages_site.py
+          python3 tools/sync_frontends.py --check
 
       - name: Instalar dependencias de sistema para Slint (Linux)
         run: |

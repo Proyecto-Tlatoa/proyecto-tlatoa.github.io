@@ -1,0 +1,106 @@
+/* Proyecto Tlatoa — Tokens de Diseño Editorial (Modo Claro por Defecto + Oscuro Sobrio Opcional) */
+:root {
+    --bg-page: #F7F6F2;
+    --bg-surface: #FFFFFF;
+    --bg-stone: #EFECE6;
+    --bg-surface-alt: #EFECE6;
+    --bg-header: #FFFFFF;
+    --bg-utility: #172A3A;
+    --bg-overlay: rgba(20, 25, 32, 0.48);
+
+    --border-subtle: #D6DAE0;
+    --border-strong: #B5BDC7;
+    --border-utility: rgba(255, 255, 255, 0.16);
+
+    --brand-primary: #172A3A;
+    --brand-secondary: #525D6B;
+    --brand-on-primary: #FFFFFF;
+
+    --accent: #1F5A52;
+    --accent-hover: #17463F;
+    --accent-soft: #E8F0EE;
+    --accent-alt: #2A527A;
+    --accent-alt-soft: #EAF0F6;
+
+    --text-primary: #141920;
+    --text-secondary: #525D6B;
+    --text-on-utility: #F7F6F2;
+    --text-on-utility-muted: #CBD4DE;
+
+    --status-ok: #1F5A52;
+    --status-ok-bg: #E8F0EE;
+    --status-warn: #7A561E;
+    --status-warn-bg: #FBF4E6;
+    --status-danger: #8A3B46;
+    --status-danger-bg: #F8ECEE;
+
+    --map-nodata: #D1D5DB;
+    --map-select-stroke: #141920;
+
+    --font-editorial: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, Cambria, serif;
+    --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+    --text-xs: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+    --text-sm: clamp(0.86rem, 0.83rem + 0.12vw, 0.92rem);
+    --text-base: clamp(0.96rem, 0.93rem + 0.15vw, 1.02rem);
+    --text-lg: clamp(1.12rem, 1.04rem + 0.35vw, 1.32rem);
+    --text-xl: clamp(1.42rem, 1.24rem + 0.75vw, 1.9rem);
+    --text-hero: clamp(2rem, 1.45rem + 2.15vw, 3.05rem);
+
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-pill: 999px;
+
+    --shadow-xs: 0 1px 2px rgba(20, 25, 32, 0.04);
+    --shadow-sm: 0 2px 8px rgba(20, 25, 32, 0.06);
+    --shadow-md: 0 12px 28px rgba(20, 25, 32, 0.12);
+
+    --transition-fast: 160ms ease;
+    --container-max: 1240px;
+    --touch-min: 44px;
+}
+
+[data-theme="dark"] {
+    --bg-page: #0F141A;
+    --bg-surface: #161D26;
+    --bg-stone: #1D2632;
+    --bg-surface-alt: #1D2632;
+    --bg-header: #161D26;
+    --bg-utility: #0B1016;
+    --bg-overlay: rgba(5, 8, 12, 0.72);
+
+    --border-subtle: #283342;
+    --border-strong: #3A495C;
+    --border-utility: rgba(255, 255, 255, 0.12);
+
+    --brand-primary: #254057;
+    --brand-secondary: #95A2B3;
+    --brand-on-primary: #F7F6F2;
+
+    --accent: #74C2B4;
+    --accent-hover: #8AD1C4;
+    --accent-soft: #172B28;
+    --accent-alt: #8BB6E0;
+    --accent-alt-soft: #182738;
+
+    --text-primary: #E8EDF2;
+    --text-secondary: #A8B6C7;
+    --text-on-utility: #E8EDF2;
+    --text-on-utility-muted: #CBD5E1;
+
+    --status-ok: #68B2A5;
+    --status-ok-bg: #172B28;
+    --status-warn: #DFAC5C;
+    --status-warn-bg: #2A2215;
+    --status-danger: #D98A94;
+    --status-danger-bg: #2D1A1E;
+
+    --map-nodata: #2C3540;
+    --map-select-stroke: #F7F6F2;
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+    --shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.34);
+    --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.5);
+}

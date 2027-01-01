@@ -6,9 +6,11 @@ on:
       - main
     paths:
       - 'app/services/**'
+      - 'app/templates/**'
       - 'pages/**'
       - 'assets/**'
       - 'tools/build_pages_site.py'
+      - 'tools/sync_frontends.py'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
@@ -37,6 +39,10 @@ jobs:
         run: |
           python3 tools/build_mobile_db.py
           python3 tools/build_pages_site.py
+
+      - name: Validar paridad 1:1 y cero dependencias externas en pages/
+        run: |
+          python3 tools/sync_frontends.py --check
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5

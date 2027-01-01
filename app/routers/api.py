@@ -98,17 +98,56 @@ async def legisladores_por_estado(slug: str, leg: int = Query(66)):
 @router.get("/comisiones")
 async def listar_comisiones(leg: int = Query(66)):
     coms = data_service.get_comisiones(leg)
-    return {
-        "legislatura": leg,
-        "total": len(coms),
-        "comisiones": [
+    out = []
+    for c in coms.values():
+        pres = c.get("presidente")
+        pres_summary = None
+        if isinstance(pres, dict):
+            pres_summary = {
+                "nombre_completo": pres.get("nombre_completo", ""),
+                "partido": pres.get("partido", ""),
+                "slug": pres.get("slug", ""),
+            }
+        out.append(
             {
                 "nombre": c.get("nombre", ""),
                 "slug": c.get("slug", ""),
+                "camara_tag": c.get("camara_tag", "Congreso"),
                 "total_integrantes": len(c.get("integrantes", [])),
+                "presidente": pres_summary,
+                "top_partidos": c.get("top_partidos", []),
             }
-            for c in coms.values()
-        ],
+        )
+    return {
+        "legislatura": leg,
+        "total": len(coms),
+        "comisiones": out,
+    }
+
+
+@router.get("/comisiones/{slug}")
+async def detalle_comision(slug: str, leg: Optional[int] = Query(None)):
+    target_leg = leg if (leg is not None and (leg in data_service.LEGISLATURAS_CATALOG or leg == 0)) else None
+    comision = data_service.get_comision_by_slug(slug, legislatura=target_leg)
+    if not comision:
+        raise HTTPException(status_code=404, detail="Comisión no encontrada")
+    return comision
+
+
+@router.get("/mapa")
+async def api_mapa_nacional(leg: int = Query(66)):
+    legislatura = leg if leg in data_service.LEGISLATURAS_CATALOG else 66
+    return {
+        "legislatura": legislatura,
+        "meta_legislatura": data_service.LEGISLATURAS_CATALOG.get(
+            legislatura, data_service.LEGISLATURAS_CATALOG[66]
+        ),
+        "legislaturas_catalog": data_service.LEGISLATURAS_CATALOG,
+        "total_politicos": data_service.get_total_politicos(),
+        "mexico_paths": data_service.mexico_paths,
+        "capas_mapa": data_service.get_mapa_capas(legislatura),
+        "resumen_360": data_service.get_resumen_360_estados(legislatura),
+        "resumen_nacional": data_service.get_resumen_nacional(legislatura),
     }
 
 

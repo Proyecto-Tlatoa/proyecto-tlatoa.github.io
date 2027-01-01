@@ -142,6 +142,9 @@ class DataService:
     def get_resumen_360_estados(self, legislatura: int = 66) -> Dict[str, Dict[str, Any]]:
         return mapa_service.get_resumen_360_estados(legislatura)
 
+    def get_resumen_nacional(self, legislatura: int = 66) -> Dict[str, Any]:
+        return mapa_service.get_resumen_nacional(legislatura)
+
     def get_comisiones(self, legislatura: Optional[int] = 66) -> Dict[str, Dict[str, Any]]:
         return comisiones_service.get_comisiones(legislatura)
 

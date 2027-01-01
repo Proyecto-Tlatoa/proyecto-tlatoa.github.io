@@ -10,7 +10,6 @@ from fastapi.responses import FileResponse
 from app.core.config import settings
 from app.core.templates import templates
 from app.services.data_service import data_service
-from app.services.party_utils import get_canonical_party_name
 
 router = APIRouter(tags=["Vistas Web"])
 
@@ -18,55 +17,22 @@ router = APIRouter(tags=["Vistas Web"])
 @router.get("/")
 async def home_view(request: Request, leg: int = Query(66, description="Número de legislatura")):
     legislatura = leg if leg in data_service.LEGISLATURAS_CATALOG else 66
-
-    estados, comisiones, capas_mapa, resumen_360, total_master = await asyncio.gather(
-        asyncio.to_thread(data_service.get_estados_data, legislatura),
-        asyncio.to_thread(data_service.get_comisiones, legislatura),
-        asyncio.to_thread(data_service.get_mapa_capas, legislatura),
-        asyncio.to_thread(data_service.get_resumen_360_estados, legislatura),
-        asyncio.to_thread(data_service.get_total_politicos),
-    )
-
-    default_estado = estados.get("baja-california") or next(iter(estados.values()), {"slug": "baja-california", "nombre": "Baja California", "abbr": "BC"})
-    top_comisiones = list(comisiones.items())[:5]
     meta_leg = data_service.LEGISLATURAS_CATALOG.get(legislatura, data_service.LEGISLATURAS_CATALOG[66])
-
-    partidos_conteo: dict[str, int] = {}
-    for est in estados.values():
-        p_may = est.get("partido_mayoria")
-        if p_may:
-            p_nom = get_canonical_party_name(p_may)
-            partidos_conteo[p_nom] = partidos_conteo.get(p_nom, 0) + 1
-    partidos_en_mapa = sorted(partidos_conteo.items(), key=lambda x: x[1], reverse=True)
-
-    default_slug = default_estado.get("slug", "baja-california")
-    default_resumen = (
-        resumen_360.get(default_slug)
-        or resumen_360.get("baja-california")
-        or next(iter(resumen_360.values()), {})
-    )
 
     return templates.TemplateResponse(
         request=request,
-        name="home.html",
+        name="portal.html",
         context={
             "seo": {
                 "title": f"{settings.APP_NAME} — Gobernadores, Alcaldes y Congreso de México ({meta_leg['romano']} Legislatura)",
                 "description": "Observatorio cívico e independiente de representantes públicos en México con fuentes oficiales verificables.",
                 "canonical": "/",
             },
-            "legislatura": legislatura,
-            "meta_legislatura": meta_leg,
-            "estados": estados,
-            "partidos_en_mapa": partidos_en_mapa,
-            "default_estado": default_estado,
-            "mexico_paths": data_service.mexico_paths,
-            "capas_mapa": capas_mapa,
-            "resumen_estados_360": resumen_360,
-            "default_resumen": default_resumen,
-            "total_politicos_master": total_master,
-            "total_comisiones": len(comisiones),
-            "top_comisiones": top_comisiones,
+            "initial_view": "panorama",
+            "initial_slug": "",
+            "initial_leg": legislatura,
+            "initial_category": "todos",
+            "initial_sub": "",
         },
     )
 
@@ -76,15 +42,18 @@ async def home_view(request: Request, leg: int = Query(66, description="Número 
 async def metodologia_view(request: Request):
     return templates.TemplateResponse(
         request=request,
-        name="metodologia.html",
+        name="portal.html",
         context={
             "seo": {
                 "title": f"Metodología y Fuentes Oficiales | {settings.APP_NAME}",
                 "description": f"Metodología, neutralidad y fuentes oficiales primarias empleadas en {settings.APP_NAME}.",
                 "canonical": "/metodologia",
             },
-            "legislatura": 66,
-            "meta_legislatura": data_service.LEGISLATURAS_CATALOG.get(66),
+            "initial_view": "metodologia",
+            "initial_slug": "",
+            "initial_leg": 66,
+            "initial_category": "todos",
+            "initial_sub": "",
         },
     )
 
@@ -93,15 +62,18 @@ async def metodologia_view(request: Request):
 async def desarrolladores_view(request: Request):
     return templates.TemplateResponse(
         request=request,
-        name="desarrolladores.html",
+        name="portal.html",
         context={
             "seo": {
                 "title": f"Guía para Desarrolladores | {settings.APP_NAME}",
                 "description": f"Cómo ejecutar y auditar {settings.APP_NAME} en local y en Docker.",
                 "canonical": "/desarrolladores",
             },
-            "legislatura": 66,
-            "meta_legislatura": data_service.LEGISLATURAS_CATALOG.get(66),
+            "initial_view": "metodologia",
+            "initial_slug": "",
+            "initial_leg": 66,
+            "initial_category": "desarrolladores",
+            "initial_sub": "",
         },
     )
 
@@ -110,14 +82,18 @@ async def desarrolladores_view(request: Request):
 async def legislaturas_index_view(request: Request):
     return templates.TemplateResponse(
         request=request,
-        name="legislaturas_index.html",
+        name="portal.html",
         context={
             "seo": {
                 "title": f"Legislaturas del Congreso de la Unión — Archivo Histórico | {settings.APP_NAME}",
                 "description": "Periodos constitucionales del Congreso de la Unión: LXVI a LVII.",
                 "canonical": "/legislaturas",
             },
-            "catalogo": data_service.LEGISLATURAS_CATALOG,
+            "initial_view": "metodologia",
+            "initial_slug": "",
+            "initial_leg": 66,
+            "initial_category": "legislaturas",
+            "initial_sub": "",
         },
     )
 
@@ -139,17 +115,18 @@ async def estado_view(request: Request, slug: str, leg: int = Query(66)):
     meta_leg = data_service.LEGISLATURAS_CATALOG.get(legislatura, data_service.LEGISLATURAS_CATALOG[66])
     return templates.TemplateResponse(
         request=request,
-        name="estado.html",
+        name="portal.html",
         context={
             "seo": {
                 "title": f"Legisladores Federales de {estado.get('nombre')} ({meta_leg['romano']} Legislatura) | {settings.APP_NAME}",
                 "description": f"Senadores y diputados federales de {estado.get('nombre')} en la {meta_leg['romano']} Legislatura.",
                 "canonical": f"/estados/{estado.get('slug', slug)}",
             },
-            "legislatura": legislatura,
-            "meta_legislatura": meta_leg,
-            "estado": estado,
-            "catalogo_legislaturas": data_service.LEGISLATURAS_CATALOG,
+            "initial_view": "panorama",
+            "initial_slug": estado.get("slug", slug),
+            "initial_leg": legislatura,
+            "initial_category": "estado",
+            "initial_sub": "",
         },
     )
 
@@ -158,13 +135,18 @@ async def estado_view(request: Request, slug: str, leg: int = Query(66)):
 async def electoral_view(request: Request):
     return templates.TemplateResponse(
         request=request,
-        name="electoral.html",
+        name="portal.html",
         context={
             "seo": {
                 "title": f"Auditoría Electoral Ciudadana — {settings.APP_NAME}",
                 "description": "Sube y sanitiza fotografías de actas de casilla sin metadatos EXIF/GPS.",
                 "canonical": "/electoral",
-            }
+            },
+            "initial_view": "electoral",
+            "initial_slug": "",
+            "initial_leg": 66,
+            "initial_category": "todos",
+            "initial_sub": "",
         },
     )
 

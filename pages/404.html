@@ -1,31 +1,25 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Página no encontrada — Proyecto Tlatoa</title>
-    <meta name="theme-color" content="#005FCC">
+    <meta name="theme-color" content="#1B2A3D">
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-    <link rel="stylesheet" href="./assets/vendor/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="./assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="./assets/css/tlatoa.css">
-    <link rel="stylesheet" href="./assets/css/app.css">
+    <link rel="stylesheet" href="./assets/css/tokens.css">
+    <link rel="stylesheet" href="./assets/css/base.css">
+    <link rel="stylesheet" href="./assets/css/layout.css">
+    <link rel="stylesheet" href="./assets/css/components.css">
 </head>
 <body class="tl-404-body">
-    <main class="tl-404-card shadow-sm" role="main">
-        <img src="./assets/img/tecolote.svg" alt="Tecolote de la Transparencia" width="64" height="64" class="mb-3 tl-404-logo">
-        <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle mb-2">Error 404</span>
-        <h1 class="h3 fw-bold mb-2">Página no encontrada</h1>
-        <p class="text-secondary small mb-4">
-            La ruta solicitada no existe o fue movida dentro del Observatorio Ciudadano. Si buscabas un perfil específico, redirigiremos tu consulta al catálogo.
-        </p>
-        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
-            <a id="btnHome" href="./" class="btn btn-primary rounded-pill px-4 btn-touch">
-                <i class="bi bi-house-door me-2" aria-hidden="true"></i>Volver al Observatorio
-            </a>
-            <a href="./#catalogo" class="btn btn-outline-secondary rounded-pill px-4 btn-touch">
-                <i class="bi bi-search me-2" aria-hidden="true"></i>Ir al catálogo
-            </a>
+    <main class="tl-404-card" role="main">
+        <img src="./assets/img/tecolote.svg" alt="Tecolote de Proyecto Tlatoa" width="56" height="56" style="margin:0 auto 1rem;">
+        <span class="tl-kicker">Error 404</span>
+        <h1>Página no encontrada</h1>
+        <p class="tl-muted">La ruta solicitada no existe dentro del Observatorio Ciudadano. Redirigiremos tu consulta al portal principal.</p>
+        <div class="tl-hero-actions" style="justify-content:center;">
+            <a id="btnHome" href="./" class="tl-btn tl-btn-primary">Volver al Observatorio</a>
+            <a href="./#directorio" class="tl-btn">Ir al Directorio</a>
         </div>
     </main>
     <script src="./assets/js/redirect404.js"></script>

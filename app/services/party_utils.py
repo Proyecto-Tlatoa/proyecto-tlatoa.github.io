@@ -233,10 +233,10 @@ def render_party_timeline_badge(partido: str, es_actual: bool = False) -> str:
     meta = get_party_meta(partido)
     safe_canonical = html.escape(meta["nombre"], quote=True)
     icon = get_party_micro_icon(meta["nombre"])
-    tag_actual = ' <span class="badge bg-success text-white ms-1">Actual</span>' if es_actual else ""
+    tag_actual = ' <span class="tl-pill tl-pill-ok">Actual</span>' if es_actual else ""
     return (
-        f'<span class="party-timeline-badge d-inline-flex align-items-center gap-1 py-0 px-2 rounded-pill border" '
-        f'style="border-color: {meta["bg"]}55 !important; color: {meta["tint_fg"]};" '
+        f'<span class="tl-party-timeline-badge" '
+        f'data-party-color="{meta["bg"]}" data-party-tint="{meta["tint_fg"]}" '
         f'title="Filiación política en este periodo: {safe_canonical}">'
         f'{icon}<span>{safe_canonical}</span>{tag_actual}</span>'
     )

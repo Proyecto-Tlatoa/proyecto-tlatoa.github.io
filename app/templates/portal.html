@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#172A3A">
+    <title>{{ seo.title if seo and seo.title else 'Proyecto Tlatoa — Observatorio Ciudadano de México' }}</title>
+    <meta name="description" content="{{ seo.description if seo and seo.description else 'Observatorio ciudadano independiente de datos abiertos sobre representantes públicos en México con fuentes oficiales verificables.' }}">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="alternate icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png">
+
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body
+    data-tlatoa-mode="api"
+    data-view="{{ initial_view or 'panorama' }}"
+    data-slug="{{ initial_slug or '' }}"
+    data-leg="{{ initial_leg if initial_leg is defined else 66 }}"
+    data-category="{{ initial_category or 'todos' }}"
+    data-sub="{{ initial_sub or '' }}"
+    data-query="{{ initial_query or '' }}"
+    data-party="{{ initial_party or 'todos' }}"
+    data-active="{{ initial_active or '' }}"
+>
+    <div class="tl-skip-links">
+        <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+        <a href="#tl-nav-primary" class="skip-link">Saltar a la navegación</a>
+    </div>
+
+    <div class="tl-utility-bar" role="region" aria-label="Estado de fuentes y legislatura">
+        <div class="tl-container tl-utility-inner">
+            <div class="tl-utility-left">
+                <span id="sourceUpdateBadge" class="tl-hide-sm">Fuentes: SIL/SEGOB · Congreso · INE · DOF</span>
+                <span aria-hidden="true" class="tl-hide-sm">·</span>
+                <span id="statusBadge" aria-live="polite">Corte oficial</span>
+            </div>
+            <div class="tl-utility-right">
+                <span id="modeBadge" class="tl-mode-pill">API en vivo</span>
+                <span id="networkBadge" class="tl-hide-sm">En línea</span>
+                <label class="tl-sr-only" for="globalLegSelect">Legislatura</label>
+                <select id="globalLegSelect" class="tl-utility-select" aria-label="Legislatura seleccionada">
+                    <option value="66">LXVI (2024–2027)</option>
+                    <option value="65">LXV (2021–2024)</option>
+                    <option value="64">LXIV (2018–2021)</option>
+                    <option value="63">LXIII (2015–2018)</option>
+                    <option value="62">LXII (2012–2015)</option>
+                    <option value="61">LXI (2009–2012)</option>
+                    <option value="60">LX (2006–2009)</option>
+                    <option value="59">LIX (2003–2006)</option>
+                    <option value="58">LVIII (2000–2003)</option>
+                    <option value="57">LVII (1997–2000)</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <header class="tl-navbar" role="banner">
+        <div class="tl-container tl-navbar-inner">
+            <a class="tl-brand" href="#panorama" data-route="panorama" aria-label="Inicio Proyecto Tlatoa">
+                <img src="/assets/img/tecolote.svg" alt="Tecolote de Proyecto Tlatoa" width="30" height="30" class="tl-brand-logo">
+                <span class="tl-brand-text">
+                    <span class="tl-brand-name">Proyecto Tlatoa</span>
+                    <span class="tl-brand-sub">Observatorio Cívico</span>
+                </span>
+            </a>
+
+            <nav id="tl-nav-primary" class="tl-nav" aria-label="Navegación principal">
+                <button type="button" class="tl-nav-link is-active" data-route="panorama" aria-current="page">Panorama</button>
+                <button type="button" class="tl-nav-link" data-route="directorio">Directorio</button>
+                <button type="button" class="tl-nav-link" data-route="explorador">Explorador</button>
+                <button type="button" class="tl-nav-link" data-route="presidentes">Presidentes</button>
+                <button type="button" class="tl-nav-link" data-route="comisiones">Comisiones</button>
+                <details id="navMoreMenu" class="tl-nav-more">
+                    <summary class="tl-nav-link">Más secciones ▾</summary>
+                    <div class="tl-nav-more-panel" role="menu">
+                        <button type="button" class="tl-nav-more-item" data-route="estudios" role="menuitem">Escolaridad y grados</button>
+                        <button type="button" class="tl-nav-more-item" data-route="electoral" role="menuitem">Auditoría de actas</button>
+                        <button type="button" class="tl-nav-more-item" data-route="metodologia" role="menuitem">Metodología y fuentes</button>
+                        <button type="button" class="tl-nav-more-item" id="btnNavDownloads" role="menuitem">Descargas CSV / JSON</button>
+                    </div>
+                </details>
+            </nav>
+
+            <div class="tl-navbar-actions">
+                <button type="button" id="btnOpenSpotlight" class="tl-btn tl-btn-compact" aria-label="Abrir búsqueda rápida (Ctrl+K)">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+                    <span class="tl-hide-sm">Buscar</span>
+                    <kbd class="tl-kbd tl-hide-sm">Ctrl+K</kbd>
+                </button>
+                <button type="button" id="btnThemeToggle" class="tl-icon-btn" aria-pressed="false" aria-label="Cambiar a modo oscuro" title="Alternar tema claro u oscuro">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <button type="button" id="btnMobileMenu" class="tl-icon-btn tl-mobile-toggle" aria-expanded="false" aria-controls="tl-mobile-drawer" aria-label="Abrir menú de navegación">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <nav id="tl-mobile-drawer" class="tl-mobile-drawer" aria-label="Menú móvil">
+            <button type="button" class="tl-mobile-link is-active" data-route="panorama">Panorama Nacional</button>
+            <button type="button" class="tl-mobile-link" data-route="directorio">Directorio</button>
+            <button type="button" class="tl-mobile-link" data-route="explorador">Explorador CSV</button>
+            <button type="button" class="tl-mobile-link" data-route="presidentes">Presidentes</button>
+            <button type="button" class="tl-mobile-link" data-route="comisiones">Comisiones</button>
+            <button type="button" class="tl-mobile-link" data-route="estudios">Escolaridad</button>
+            <button type="button" class="tl-mobile-link" data-route="electoral">Auditoría de actas</button>
+            <button type="button" class="tl-mobile-link" data-route="metodologia">Metodología y fuentes</button>
+            <button type="button" class="tl-mobile-link" id="btnMobileDownloads">Descargas de datos</button>
+        </nav>
+    </header>
+
+    <main id="main-content" class="tl-main" tabindex="-1">
+        <div id="appRoot">
+            <section class="tl-band tl-band-white">
+                <div class="tl-container" aria-busy="true" aria-label="Cargando observatorio">
+                    <div class="tl-skeleton tl-skeleton-hero"></div>
+                    <div class="tl-grid tl-grid-4">
+                        <div class="tl-skeleton tl-skeleton-card"></div>
+                        <div class="tl-skeleton tl-skeleton-card"></div>
+                        <div class="tl-skeleton tl-skeleton-card"></div>
+                        <div class="tl-skeleton tl-skeleton-card"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="tl-footer" role="contentinfo">
+        <div class="tl-container">
+            <div class="tl-footer-grid">
+                <div>
+                    <div class="tl-footer-logo-row">
+                        <img src="/assets/img/tecolote.svg" alt="Tecolote de Proyecto Tlatoa" width="26" height="26">
+                        <strong class="tl-editorial-title">Proyecto Tlatoa</strong>
+                    </div>
+                    <p class="tl-footer-desc">
+                        Observatorio ciudadano independiente y neutral de datos abiertos sobre el poder público en México. Cero rastreadores, cero cookies comerciales.
+                    </p>
+                </div>
+
+                <div>
+                    <h2 class="tl-footer-heading">Secciones</h2>
+                    <ul class="tl-footer-list">
+                        <li><a href="#panorama" data-route="panorama">Panorama Nacional</a></li>
+                        <li><a href="#directorio" data-route="directorio">Directorio Nacional</a></li>
+                        <li><a href="#explorador" data-route="explorador">Explorador y Reportes</a></li>
+                        <li><a href="#presidentes" data-route="presidentes">Presidentes (1988–2030)</a></li>
+                        <li><a href="#comisiones" data-route="comisiones">Comisiones Legislativas</a></li>
+                        <li><a href="#estudios" data-route="estudios">Escolaridad</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="tl-footer-heading">Fuentes Oficiales</h2>
+                    <ul class="tl-footer-list">
+                        <li><a href="https://sil.gobernacion.gob.mx" target="_blank" rel="noopener noreferrer">SEGOB · SIL</a></li>
+                        <li><a href="https://www.diputados.gob.mx" target="_blank" rel="noopener noreferrer">Cámara de Diputados</a></li>
+                        <li><a href="https://www.senado.gob.mx" target="_blank" rel="noopener noreferrer">Senado de la República</a></li>
+                        <li><a href="https://www.ine.mx" target="_blank" rel="noopener noreferrer">Instituto Nacional Electoral</a></li>
+                        <li><a href="https://www.dof.gob.mx" target="_blank" rel="noopener noreferrer">Diario Oficial (DOF)</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="tl-footer-heading">Transparencia</h2>
+                    <ul class="tl-footer-list">
+                        <li><a href="#metodologia" data-route="metodologia">Metodología y Neutralidad</a></li>
+                        <li><a href="#electoral" data-route="electoral">Auditoría de Actas</a></li>
+                        <li><button type="button" class="tl-link-btn" id="btnFooterDownloads">Exportar Datos Abiertos</button></li>
+                        <li><a href="https://github.com/Proyecto-Tlatoa/proyecto-tlatoa/issues/new?title=Imprecisi%C3%B3n%20de%20datos%20en%20Proyecto%20Tlatoa" target="_blank" rel="noopener noreferrer">Reportar imprecisión de datos</a></li>
+                        <li><a href="https://github.com/Proyecto-Tlatoa/proyecto-tlatoa" target="_blank" rel="noopener noreferrer">Código Abierto (AGPL-3.0)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tl-footer-bottom">
+                <span>Proyecto Tlatoa · Periodismo de datos y observatorio cívico de México</span>
+                <span>100% sin dependencias externas · WCAG AA</span>
+            </div>
+        </div>
+    </footer>
+
+    <dialog id="detailDialog" class="tl-dialog tl-drawer" aria-labelledby="detailDialogTitle">
+        <div class="tl-dialog-header">
+            <div>
+                <span id="detailDialogKicker" class="tl-kicker">Expediente Oficial</span>
+                <h2 id="detailDialogTitle" class="tl-dialog-title">Detalle</h2>
+            </div>
+            <button type="button" class="tl-icon-btn" data-close-dialog="detailDialog" aria-label="Cerrar detalle">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+        </div>
+        <div id="detailDialogBody" class="tl-dialog-body"></div>
+        <div id="detailDialogFooter" class="tl-dialog-footer"></div>
+    </dialog>
+
+    <dialog id="spotlightDialog" class="tl-dialog tl-dialog-search" aria-labelledby="spotlightTitle">
+        <div class="tl-dialog-header">
+            <div>
+                <span class="tl-kicker">Búsqueda Universal</span>
+                <h2 id="spotlightTitle" class="tl-dialog-title">Buscar representante, partido o estado</h2>
+            </div>
+            <button type="button" class="tl-icon-btn" data-close-dialog="spotlightDialog" aria-label="Cerrar buscador rápido">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="tl-dialog-body">
+            <label for="spotlightInput" class="tl-sr-only">Nombre, cargo, entidad o partido</label>
+            <input id="spotlightInput" type="search" class="tl-input" placeholder="Escribe al menos 2 caracteres (ej. Sheinbaum, Jalisco, Morena)..." autocomplete="off">
+            <div id="spotlightResults" class="tl-spotlight-results" role="listbox" aria-label="Resultados de búsqueda rápida"></div>
+        </div>
+    </dialog>
+
+    <dialog id="reportDialog" class="tl-dialog" aria-labelledby="reportDialogTitle">
+        <div class="tl-dialog-header">
+            <div>
+                <span class="tl-kicker">Auditoría Cívica</span>
+                <h2 id="reportDialogTitle" class="tl-dialog-title">Reportar anomalía o dato desactualizado</h2>
+            </div>
+            <button type="button" class="tl-icon-btn" data-close-dialog="reportDialog" aria-label="Cerrar formulario de reporte">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+        </div>
+        <div id="reportDialogBody" class="tl-dialog-body"></div>
+    </dialog>
+
+    <dialog id="downloadsDialog" class="tl-dialog" aria-labelledby="downloadsDialogTitle">
+        <div class="tl-dialog-header">
+            <div>
+                <span class="tl-kicker">Datos Abiertos</span>
+                <h2 id="downloadsDialogTitle" class="tl-dialog-title">Descargas y exportación ciudadana</h2>
+            </div>
+            <button type="button" class="tl-icon-btn" data-close-dialog="downloadsDialog" aria-label="Cerrar descargas">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+        </div>
+        <div id="downloadsDialogBody" class="tl-dialog-body"></div>
+    </dialog>
+
+    <div id="liveToastRegion" class="tl-toast-region" aria-live="polite" aria-atomic="true"></div>
+    <button type="button" id="btnBackToTop" class="tl-back-top" hidden aria-label="Volver arriba">↑ Arriba</button>
+
+    <script src="/assets/js/ui/icons.js"></script>
+    <script src="/assets/js/ui/utils.js"></script>
+    <script src="/assets/js/ui/charts.js"></script>
+    <script src="/assets/js/adapters/api-adapter.js"></script>
+    <script src="/assets/js/ui/dialogs.js"></script>
+    <script src="/assets/js/ui/map-view.js"></script>
+    <script src="/assets/js/ui/catalog-view.js"></script>
+    <script src="/assets/js/ui/explorador-view.js"></script>
+    <script src="/assets/js/ui/sections-view.js"></script>
+    <script src="/assets/js/ui/portal-app.js"></script>
+</body>
+</html>

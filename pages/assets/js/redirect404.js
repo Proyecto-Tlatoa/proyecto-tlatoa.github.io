@@ -1,7 +1,4 @@
-/**
- * Proyecto Tlatoa — Redirección accesible y tema para 404.html (GitHub Pages)
- * Cumple CSP estricta (sin scripts inline).
- */
+/* Proyecto Tlatoa — Redirección accesible y tema para 404.html (GitHub Pages) */
 (function () {
     'use strict';
 
@@ -9,7 +6,6 @@
         var stored = localStorage.getItem('tlatoa-theme') || localStorage.getItem('tlatoa_theme');
         var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         var theme = (stored === 'dark' || stored === 'light') ? stored : (prefersDark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-bs-theme', theme);
         document.documentElement.setAttribute('data-theme', theme);
     } catch (_) {}
 
@@ -20,7 +16,7 @@
     if (btn) btn.href = base;
 
     if (last && last !== '404' && last !== '404.html') {
-        var targetBase = window.location.pathname.indexOf('/proyecto-tlatoa/') !== -1 ? '/proyecto-tlatoa/' : '/';
-        window.location.replace(targetBase + '#q=' + encodeURIComponent(last));
+        var targetBase = window.location.pathname.indexOf('/proyecto-tlatoa/') !== -1 ? '/proyecto-tlatoa/' : './';
+        window.location.replace(targetBase + '#directorio?q=' + encodeURIComponent(last));
     }
 })();

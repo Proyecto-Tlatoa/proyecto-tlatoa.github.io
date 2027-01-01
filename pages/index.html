@@ -1,667 +1,259 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#172A3A">
     <title>Proyecto Tlatoa — Observatorio Ciudadano de México</title>
-    <meta name="description" content="Observatorio ciudadano independiente de datos abiertos sobre el poder público en México. Información verificable con fuentes oficiales .gob.mx.">
+    <meta name="description" content="Observatorio ciudadano independiente de datos abiertos sobre representantes públicos en México con fuentes oficiales verificables.">
     <link rel="manifest" href="./site.webmanifest">
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
     <link rel="alternate icon" type="image/x-icon" href="./assets/favicon.ico">
-    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon-180.png">
-    <meta name="theme-color" content="#005FCC">
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon-180.png">
 
-    <!-- Open Graph / Redes Sociales -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Proyecto Tlatoa — Observatorio Ciudadano de México">
-    <meta property="og:description" content="Datos abiertos y comprobables sobre servidores públicos en México. Fuentes oficiales (.gob.mx, SIL, DOF, INE).">
-    <meta property="og:image" content="https://proyecto-tlatoa.github.io/proyecto-tlatoa/assets/banner.png">
-    <meta property="og:url" content="https://proyecto-tlatoa.github.io/proyecto-tlatoa/">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Proyecto Tlatoa — Observatorio Ciudadano de México">
-    <meta name="twitter:description" content="Auditoría cívica e información pública transparente sobre gobernadores, alcaldes, diputados y senadores.">
-    <meta name="twitter:image" content="https://proyecto-tlatoa.github.io/proyecto-tlatoa/assets/banner.png">
-
-    <!-- Bootstrap 5.3 & Bootstrap Icons (100% Offline Local) -->
-    <link rel="stylesheet" href="./assets/vendor/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="./assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
-
-    <!-- Sistema de Diseño Cívico -->
-    <link rel="stylesheet" href="./assets/css/tlatoa.css">
-    <link rel="stylesheet" href="./assets/css/app.css">
+    <link rel="stylesheet" href="./assets/css/tokens.css">
+    <link rel="stylesheet" href="./assets/css/base.css">
+    <link rel="stylesheet" href="./assets/css/layout.css">
+    <link rel="stylesheet" href="./assets/css/components.css">
 </head>
-<body>
-
-    <div class="skip-links">
+<body
+    data-tlatoa-mode="static"
+    data-view="panorama"
+    data-slug=""
+    data-leg="66"
+    data-category="todos"
+    data-sub=""
+    data-query=""
+    data-party="todos"
+    data-active=""
+>
+    <div class="tl-skip-links">
         <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
-        <a href="#searchInput" class="skip-link">Saltar al buscador del catálogo</a>
+        <a href="#tl-nav-primary" class="skip-link">Saltar a la navegación</a>
     </div>
 
-    <!-- Encabezado y Navegación Principal -->
-    <header class="tl-header sticky-top">
-        <nav class="navbar navbar-expand-lg tl-navbar py-2" aria-label="Navegación principal">
-            <div class="container-fluid container-xxl px-3 px-xl-4">
-                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold me-2 tl-brand text-truncate" href="./" aria-label="Inicio Proyecto Tlatoa">
-                    <img src="./assets/img/tecolote.svg" alt="Tecolote de la Transparencia" width="36" height="36" class="tl-brand-logo">
-                    <span class="text-truncate">Proyecto Tlatoa</span>
-                    <span class="badge tl-brand-tag d-none d-sm-inline-block">Datos Abiertos</span>
-                </a>
-
-                <div class="d-flex align-items-center gap-1 gap-sm-2 order-lg-3 ms-auto ms-lg-3 flex-shrink-0">
-                    <button type="button" id="btnThemeToggle" class="btn btn-sm tl-icon-btn rounded-pill btn-touch" aria-pressed="false" aria-label="Activar modo oscuro" title="Cambiar tema">
-                        <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
-                    </button>
-                    <a href="https://github.com/Proyecto-Tlatoa/proyecto-tlatoa" target="_blank" rel="noopener noreferrer" class="btn btn-sm tl-github-btn rounded-pill px-2 px-md-3 d-inline-flex align-items-center gap-2 btn-touch" aria-label="Repositorio de Proyecto Tlatoa en GitHub (se abre en pestaña nueva)">
-                        <i class="bi bi-github" aria-hidden="true"></i>
-                        <span class="d-none d-md-inline">GitHub</span>
-                        <i class="bi bi-box-arrow-up-right tl-ext-icon d-none d-md-inline" aria-hidden="true"></i>
-                    </a>
-                    <button class="navbar-toggler tl-toggler btn-touch" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavCollapse" aria-controls="mainNavCollapse" aria-expanded="false" aria-label="Abrir menú de navegación">
-                        <i class="bi bi-list fs-4" aria-hidden="true"></i>
-                    </button>
-                </div>
-
-                <div class="collapse navbar-collapse order-lg-2 mt-3 mt-lg-0" id="mainNavCollapse">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1 gap-lg-2 align-items-lg-center">
-                        <li class="nav-item">
-                            <a class="nav-link tl-nav-link" href="#panorama">
-                                <i class="bi bi-map me-1" aria-hidden="true"></i>Panorama Nacional
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link tl-nav-link" href="#catalogo">
-                                <i class="bi bi-grid-3x3-gap me-1" aria-hidden="true"></i>Catálogo
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <button type="button" id="btnOpenMethodology" class="nav-link tl-nav-link btn btn-link text-start w-100 w-lg-auto" data-open-methodology="1">
-                                <i class="bi bi-shield-check me-1" aria-hidden="true"></i>Metodología
-                            </button>
-                        </li>
-                        <li class="nav-item">
-                            <button type="button" id="btnOpenDownloads" class="nav-link tl-nav-link btn btn-link text-start w-100 w-lg-auto">
-                                <i class="bi bi-cloud-arrow-down me-1" aria-hidden="true"></i>Descargas
-                            </button>
-                        </li>
-                    </ul>
-
-                    <div class="d-flex flex-wrap align-items-center gap-2 pt-2 pt-lg-0 border-top border-lg-0 tl-nav-status">
-                        <div id="statusBadge" class="badge tl-status-badge rounded-pill px-3 py-2 small" aria-live="polite">
-                            <i class="bi bi-circle-fill me-1 tl-dot-icon" aria-hidden="true"></i> Cargando catálogo...
-                        </div>
-                        <div id="networkBadge" class="badge tl-network-badge rounded-pill px-3 py-2 small">
-                            <i class="bi bi-wifi text-success me-1" aria-hidden="true"></i> En línea
-                        </div>
-                    </div>
-                </div>
+    <div class="tl-utility-bar" role="region" aria-label="Estado de fuentes y legislatura">
+        <div class="tl-container tl-utility-inner">
+            <div class="tl-utility-left">
+                <span id="sourceUpdateBadge" class="tl-hide-sm">Fuentes: SIL/SEGOB · Congreso · INE · DOF</span>
+                <span aria-hidden="true" class="tl-hide-sm">·</span>
+                <span id="statusBadge" aria-live="polite">Corte oficial</span>
             </div>
+            <div class="tl-utility-right">
+                <span id="modeBadge" class="tl-mode-pill">API en vivo</span>
+                <span id="networkBadge" class="tl-hide-sm">En línea</span>
+                <label class="tl-sr-only" for="globalLegSelect">Legislatura</label>
+                <select id="globalLegSelect" class="tl-utility-select" aria-label="Legislatura seleccionada">
+                    <option value="66">LXVI (2024–2027)</option>
+                    <option value="65">LXV (2021–2024)</option>
+                    <option value="64">LXIV (2018–2021)</option>
+                    <option value="63">LXIII (2015–2018)</option>
+                    <option value="62">LXII (2012–2015)</option>
+                    <option value="61">LXI (2009–2012)</option>
+                    <option value="60">LX (2006–2009)</option>
+                    <option value="59">LIX (2003–2006)</option>
+                    <option value="58">LVIII (2000–2003)</option>
+                    <option value="57">LVII (1997–2000)</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <header class="tl-navbar" role="banner">
+        <div class="tl-container tl-navbar-inner">
+            <a class="tl-brand" href="#panorama" data-route="panorama" aria-label="Inicio Proyecto Tlatoa">
+                <img src="./assets/img/tecolote.svg" alt="Tecolote de Proyecto Tlatoa" width="30" height="30" class="tl-brand-logo">
+                <span class="tl-brand-text">
+                    <span class="tl-brand-name">Proyecto Tlatoa</span>
+                    <span class="tl-brand-sub">Observatorio Cívico</span>
+                </span>
+            </a>
+
+            <nav id="tl-nav-primary" class="tl-nav" aria-label="Navegación principal">
+                <button type="button" class="tl-nav-link is-active" data-route="panorama" aria-current="page">Panorama</button>
+                <button type="button" class="tl-nav-link" data-route="directorio">Directorio</button>
+                <button type="button" class="tl-nav-link" data-route="explorador">Explorador</button>
+                <button type="button" class="tl-nav-link" data-route="presidentes">Presidentes</button>
+                <button type="button" class="tl-nav-link" data-route="comisiones">Comisiones</button>
+                <details id="navMoreMenu" class="tl-nav-more">
+                    <summary class="tl-nav-link">Más secciones ▾</summary>
+                    <div class="tl-nav-more-panel" role="menu">
+                        <button type="button" class="tl-nav-more-item" data-route="estudios" role="menuitem">Escolaridad y grados</button>
+                        <button type="button" class="tl-nav-more-item" data-route="electoral" role="menuitem">Auditoría de actas</button>
+                        <button type="button" class="tl-nav-more-item" data-route="metodologia" role="menuitem">Metodología y fuentes</button>
+                        <button type="button" class="tl-nav-more-item" id="btnNavDownloads" role="menuitem">Descargas CSV / JSON</button>
+                    </div>
+                </details>
+            </nav>
+
+            <div class="tl-navbar-actions">
+                <button type="button" id="btnOpenSpotlight" class="tl-btn tl-btn-compact" aria-label="Abrir búsqueda rápida (Ctrl+K)">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+                    <span class="tl-hide-sm">Buscar</span>
+                    <kbd class="tl-kbd tl-hide-sm">Ctrl+K</kbd>
+                </button>
+                <button type="button" id="btnThemeToggle" class="tl-icon-btn" aria-pressed="false" aria-label="Cambiar a modo oscuro" title="Alternar tema claro u oscuro">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <button type="button" id="btnMobileMenu" class="tl-icon-btn tl-mobile-toggle" aria-expanded="false" aria-controls="tl-mobile-drawer" aria-label="Abrir menú de navegación">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <nav id="tl-mobile-drawer" class="tl-mobile-drawer" aria-label="Menú móvil">
+            <button type="button" class="tl-mobile-link is-active" data-route="panorama">Panorama Nacional</button>
+            <button type="button" class="tl-mobile-link" data-route="directorio">Directorio</button>
+            <button type="button" class="tl-mobile-link" data-route="explorador">Explorador CSV</button>
+            <button type="button" class="tl-mobile-link" data-route="presidentes">Presidentes</button>
+            <button type="button" class="tl-mobile-link" data-route="comisiones">Comisiones</button>
+            <button type="button" class="tl-mobile-link" data-route="estudios">Escolaridad</button>
+            <button type="button" class="tl-mobile-link" data-route="electoral">Auditoría de actas</button>
+            <button type="button" class="tl-mobile-link" data-route="metodologia">Metodología y fuentes</button>
+            <button type="button" class="tl-mobile-link" id="btnMobileDownloads">Descargas de datos</button>
         </nav>
     </header>
 
-    <!-- Contenedor Principal -->
-    <main id="main-content" class="container-xxl px-3 px-xl-4 py-4 flex-grow-1">
-
-        <!-- Hero Editorial del Observatorio -->
-        <section class="hero-observatory mb-4 mb-lg-5" aria-labelledby="heroHeading">
-            <div class="row g-4 align-items-center">
-                <div class="col-12 col-lg-7">
-                    <div class="hero-eyebrow d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill small fw-semibold mb-3">
-                        <i class="bi bi-people-fill" aria-hidden="true"></i>
-                        <span>Iniciativa cívica abierta &bull; Fuentes oficiales .gob.mx</span>
-                    </div>
-                    <h1 id="heroHeading" class="hero-title fw-bold mb-3">
-                        Observatorio Ciudadano del Poder Público en México
-                    </h1>
-                    <p class="hero-subtitle mb-4">
-                        Plataforma independiente de datos abiertos. Consulta, filtra y audita la representación pública de <strong id="heroTotalCount">miles de servidores públicos</strong> en las 32 entidades federativas con respaldo documental primario.
-                    </p>
-
-                    <div class="d-flex flex-wrap gap-2 mb-4">
-                        <a href="#catalogo" class="btn btn-primary rounded-pill px-4 fw-semibold d-inline-flex align-items-center gap-2 btn-touch">
-                            <i class="bi bi-search" aria-hidden="true"></i>
-                            <span>Explorar catálogo</span>
-                        </a>
-                        <a href="#panorama" class="btn tl-btn-secondary rounded-pill px-4 fw-semibold d-inline-flex align-items-center gap-2 btn-touch">
-                            <i class="bi bi-geo-alt" aria-hidden="true"></i>
-                            <span>Ver mapa nacional</span>
-                        </a>
-                        <button type="button" class="btn tl-btn-ghost rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-2 btn-touch" data-open-methodology="1">
-                            <i class="bi bi-journal-check" aria-hidden="true"></i>
-                            <span>Metodología y fuentes</span>
-                        </button>
-                    </div>
-
-                    <div class="hero-sources-strip d-flex flex-wrap align-items-center gap-2 gap-md-3 small">
-                        <span class="d-inline-flex align-items-center gap-1"><i class="bi bi-patch-check-fill text-success" aria-hidden="true"></i> <strong>SIL / SEGOB</strong></span>
-                        <span class="opacity-50" aria-hidden="true">&bull;</span>
-                        <span class="d-inline-flex align-items-center gap-1"><i class="bi bi-bank text-primary" aria-hidden="true"></i> <strong>Congreso de la Unión</strong></span>
-                        <span class="opacity-50" aria-hidden="true">&bull;</span>
-                        <span class="d-inline-flex align-items-center gap-1"><i class="bi bi-building text-accessible-info" aria-hidden="true"></i> <strong>INE</strong></span>
-                        <span class="opacity-50" aria-hidden="true">&bull;</span>
-                        <span class="d-inline-flex align-items-center gap-1"><i class="bi bi-journal-text text-danger" aria-hidden="true"></i> <strong>DOF</strong></span>
-                        <span class="opacity-50" aria-hidden="true">&bull;</span>
-                        <span class="d-inline-flex align-items-center gap-1"><i class="bi bi-wifi-off text-secondary" aria-hidden="true"></i> <strong>PWA Offline &bull; Sin rastreadores</strong></span>
+    <main id="main-content" class="tl-main" tabindex="-1">
+        <div id="appRoot">
+            <section class="tl-band tl-band-white">
+                <div class="tl-container" aria-busy="true" aria-label="Cargando observatorio">
+                    <div class="tl-skeleton tl-skeleton-hero"></div>
+                    <div class="tl-grid tl-grid-4">
+                        <div class="tl-skeleton tl-skeleton-card"></div>
+                        <div class="tl-skeleton tl-skeleton-card"></div>
+                        <div class="tl-skeleton tl-skeleton-card"></div>
+                        <div class="tl-skeleton tl-skeleton-card"></div>
                     </div>
                 </div>
-
-                <div class="col-12 col-lg-5">
-                    <div class="hero-media-stack">
-                        <div class="hero-banner-frame mb-3">
-                            <img src="./assets/banner.png" alt="Proyecto Tlatoa — Observatorio Ciudadano de México" class="hero-banner-img">
-                        </div>
-
-                        <div class="row g-2 g-sm-3">
-                            <div class="col-6">
-                                <button type="button" id="kpiCardTotal" class="kpi-tile w-100 text-start">
-                                    <span class="kpi-label">Servidores auditados</span>
-                                    <span id="kpiTotal" class="kpi-value">—</span>
-                                    <span class="kpi-hint">Ver todo el catálogo <i class="bi bi-arrow-right-short" aria-hidden="true"></i></span>
-                                </button>
-                            </div>
-                            <div class="col-6">
-                                <button type="button" id="kpiCardActivos" class="kpi-tile w-100 text-start">
-                                    <span class="kpi-label">En funciones</span>
-                                    <span id="kpiActivos" class="kpi-value text-success">—</span>
-                                    <span class="kpi-hint">Filtrar activos <i class="bi bi-arrow-right-short" aria-hidden="true"></i></span>
-                                </button>
-                            </div>
-                            <div class="col-6">
-                                <button type="button" id="kpiCardEstados" class="kpi-tile w-100 text-start">
-                                    <span class="kpi-label">Cobertura territorial</span>
-                                    <span id="kpiEstados" class="kpi-value">32</span>
-                                    <span class="kpi-hint">Ir al mapa nacional <i class="bi bi-arrow-down-short" aria-hidden="true"></i></span>
-                                </button>
-                            </div>
-                            <div class="col-6">
-                                <button type="button" id="kpiCardFuentes" class="kpi-tile w-100 text-start">
-                                    <span class="kpi-label">Con fuente oficial</span>
-                                    <span id="kpiFuentes" class="kpi-value text-primary">—</span>
-                                    <span id="kpiFuentesPct" class="kpi-hint">Ver metodología <i class="bi bi-info-circle" aria-hidden="true"></i></span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Panorama Nacional Interactivo -->
-        <section id="panorama" class="tl-section-card mb-4 mb-lg-5" aria-labelledby="panoramaHeading">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-3 border-bottom tl-border">
-                <div>
-                    <span class="badge tl-section-badge rounded-pill mb-1">Mapa Interactivo</span>
-                    <h2 id="panoramaHeading" class="h4 fw-bold mb-0 d-flex align-items-center gap-2">
-                        <i class="bi bi-geo-alt-fill text-danger" aria-hidden="true"></i>
-                        <span>Panorama Nacional por Entidad</span>
-                    </h2>
-                </div>
-                <button type="button" id="btnTogglePanorama" class="btn btn-sm tl-btn-ghost rounded-pill px-3 btn-touch" aria-expanded="true" aria-controls="panoramaBody">
-                    <i class="bi bi-chevron-up me-1" aria-hidden="true"></i>
-                    <span>Ocultar mapa</span>
-                </button>
-            </div>
-
-            <div id="panoramaBody">
-                <!-- Selector de capas del mapa -->
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                    <div class="filter-pills-scroll" id="mapLayerGroup" role="group" aria-label="Capas de representación en el mapa">
-                        <button type="button" class="filter-pill active" data-map-layer="gobernador" aria-pressed="true">
-                            <i class="bi bi-shield-shaded" aria-hidden="true"></i> Gobernadores
-                        </button>
-                        <button type="button" class="filter-pill" data-map-layer="alcalde" aria-pressed="false">
-                            <i class="bi bi-houses" aria-hidden="true"></i> Alcaldías
-                        </button>
-                        <button type="button" class="filter-pill" data-map-layer="diputado_local" aria-pressed="false">
-                            <i class="bi bi-journal-bookmark" aria-hidden="true"></i> Congresos Locales
-                        </button>
-                        <button type="button" class="filter-pill" data-map-layer="federal" aria-pressed="false">
-                            <i class="bi bi-bank" aria-hidden="true"></i> Congreso Federal
-                        </button>
-                    </div>
-                    <span id="mapLayerSubtitle" class="small text-secondary fw-medium">
-                        Titulares vigentes del Poder Ejecutivo Estatal
-                    </span>
-                </div>
-
-                <!-- Leyenda interactiva de fuerzas políticas -->
-                <div class="tl-party-legend-bar p-2 px-3 rounded-3 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
-                    <div class="d-flex flex-wrap align-items-center gap-2" id="mapPartyLegend" role="group" aria-label="Resaltar entidades por fuerza política">
-                        <span class="small text-secondary fw-semibold">Cargando distribución...</span>
-                    </div>
-                    <button type="button" id="btnClearMapParty" class="btn btn-sm tl-btn-ghost rounded-pill px-3 btn-touch d-none">
-                        <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Limpiar resaltado
-                    </button>
-                </div>
-
-                <div class="row g-4 align-items-stretch">
-                    <!-- Mapa SVG + Selector accesible -->
-                    <div class="col-12 col-lg-7 d-flex flex-column">
-                        <div class="d-lg-none mb-3">
-                            <label for="mapStateSelect" class="form-label small fw-semibold text-secondary mb-1">
-                                Seleccionar entidad federativa directamente:
-                            </label>
-                            <select id="mapStateSelect" class="form-select tl-select rounded-pill">
-                                <option value="">Selecciona una entidad (32)...</option>
-                            </select>
-                        </div>
-
-                        <div id="mexicoMapContainer" class="tl-map-canvas flex-grow-1 position-relative d-flex align-items-center justify-content-center p-2 p-md-3 rounded-4">
-                            <svg id="mexicoSvgMap" viewBox="0 0 960 600" class="w-100 h-auto" role="group" aria-label="Mapa interactivo de las 32 entidades federativas de México"></svg>
-                            <div id="mapTooltip" class="tl-map-tooltip" aria-hidden="true"></div>
-                        </div>
-                        <p class="small text-secondary mt-2 mb-0 d-flex align-items-center gap-1">
-                            <i class="bi bi-keyboard" aria-hidden="true"></i>
-                            <span>Selecciona un estado con clic o con Tab + Enter para consultar su radiografía y filtrar el catálogo.</span>
-                        </p>
-                    </div>
-
-                    <!-- Panel Radiografía Estatal -->
-                    <div class="col-12 col-lg-5">
-                        <aside id="stateSummaryPanel" class="tl-state-panel h-100 p-3 p-md-4 rounded-4 d-flex flex-column justify-content-between" aria-live="polite">
-                            <div>
-                                <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
-                                    <div>
-                                        <span class="badge tl-section-badge rounded-pill mb-1" id="panelLayerLabel">Gobernadores</span>
-                                        <h3 class="h4 fw-bold mb-0" id="panelStateName">Selecciona una entidad</h3>
-                                    </div>
-                                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-2" id="panelTotalBadge">
-                                        32 Entidades
-                                    </span>
-                                </div>
-
-                                <div id="panelTitularBox" class="mb-3"></div>
-
-                                <div id="panelBreakdown" class="mb-3"></div>
-
-                                <div id="panelPartyBars" class="mb-3"></div>
-                            </div>
-
-                            <div class="d-grid gap-2 pt-2 border-top tl-border">
-                                <button type="button" id="btnFilterByMapState" class="btn btn-primary rounded-pill fw-semibold btn-touch">
-                                    <i class="bi bi-funnel-fill me-2" aria-hidden="true"></i>
-                                    <span id="btnFilterByMapStateLabel">Filtrar catálogo por entidad</span>
-                                </button>
-                                <button type="button" id="btnResetMapSelection" class="btn btn-sm tl-btn-ghost rounded-pill btn-touch">
-                                    Ver panorama nacional completo
-                                </button>
-                            </div>
-                        </aside>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Catálogo Ciudadano -->
-        <section id="catalogo" aria-labelledby="catalogoHeading">
-            <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
-                <div>
-                    <span class="badge tl-section-badge rounded-pill mb-1">Buscador Instantáneo Offline</span>
-                    <h2 id="catalogoHeading" class="h4 fw-bold mb-0">Catálogo de Servidores Públicos</h2>
-                </div>
-                <span class="small text-secondary">Búsqueda insensible a acentos sobre el padrón verificado</span>
-            </div>
-
-            <!-- Panel de Búsqueda y Filtros -->
-            <div class="tl-section-card catalog-controls mb-4">
-                <label for="searchInput" class="visually-hidden">Buscar representantes por nombre, entidad, partido o cargo</label>
-                <div class="tl-search-box input-group mb-3">
-                    <span class="input-group-text tl-search-icon border-0 ps-3">
-                        <i class="bi bi-search" aria-hidden="true"></i>
-                    </span>
-                    <input type="search" id="searchInput" class="form-control tl-search-input border-0 shadow-none" placeholder="Buscar por nombre, partido, estado o cargo (ej. jalisco, senador, garcia)..." autocomplete="off">
-                    <button type="button" id="btnClearSearch" class="btn tl-clear-search-btn border-0" hidden aria-label="Limpiar búsqueda" title="Limpiar búsqueda">
-                        <i class="bi bi-x-lg" aria-hidden="true"></i>
-                    </button>
-                    <span class="input-group-text tl-search-kbd border-0 pe-3 d-none d-md-flex">
-                        <kbd title="Atajo de teclado">/</kbd>
-                    </span>
-                </div>
-
-                <!-- Píldoras de Categoría -->
-                <div class="filter-pills-wrapper mb-3">
-                    <div class="filter-pills-scroll" role="group" aria-label="Filtrar por cargo">
-                        <button type="button" class="filter-pill active" data-cat="todos" aria-pressed="true">
-                            <i class="bi bi-collection" aria-hidden="true"></i>
-                            <span>Todos</span>
-                            <span class="pill-count" data-count-cat="todos">—</span>
-                        </button>
-                        <button type="button" class="filter-pill" data-cat="presidente" aria-pressed="false">
-                            <i class="bi bi-person-badge" aria-hidden="true"></i>
-                            <span>Presidentes</span>
-                            <span class="pill-count" data-count-cat="presidente">—</span>
-                        </button>
-                        <button type="button" class="filter-pill" data-cat="gobernador" aria-pressed="false">
-                            <i class="bi bi-shield-shaded text-danger" aria-hidden="true"></i>
-                            <span>Gobernadores</span>
-                            <span class="pill-count" data-count-cat="gobernador">—</span>
-                        </button>
-                        <button type="button" class="filter-pill" data-cat="senador" aria-pressed="false">
-                            <i class="bi bi-bank text-accessible-info" aria-hidden="true"></i>
-                            <span>Senadores</span>
-                            <span class="pill-count" data-count-cat="senador">—</span>
-                        </button>
-                        <button type="button" class="filter-pill" data-cat="diputado_federal" aria-pressed="false">
-                            <i class="bi bi-buildings text-primary" aria-hidden="true"></i>
-                            <span>Dip. Federales</span>
-                            <span class="pill-count" data-count-cat="diputado_federal">—</span>
-                        </button>
-                        <button type="button" class="filter-pill" data-cat="alcalde" aria-pressed="false">
-                            <i class="bi bi-houses text-accessible-warning" aria-hidden="true"></i>
-                            <span>Alcaldes</span>
-                            <span class="pill-count" data-count-cat="alcalde">—</span>
-                        </button>
-                        <button type="button" class="filter-pill" data-cat="diputado_local" aria-pressed="false">
-                            <i class="bi bi-geo-alt text-secondary" aria-hidden="true"></i>
-                            <span>Congresos Locales</span>
-                            <span class="pill-count" data-count-cat="diputado_local">—</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Botón colapsable de filtros avanzados en móvil -->
-                <div class="d-md-none mb-2">
-                    <button type="button" id="btnToggleAdvancedFilters" class="btn btn-sm tl-btn-secondary rounded-pill w-100 d-flex align-items-center justify-content-between px-3 btn-touch" aria-expanded="false" aria-controls="advancedFiltersRow">
-                        <span><i class="bi bi-sliders me-2" aria-hidden="true"></i>Filtros y ordenamiento</span>
-                        <span id="mobileFiltersBadge" class="badge bg-primary rounded-pill d-none">0</span>
-                    </button>
-                </div>
-
-                <!-- Filtros Avanzados y Ordenamiento -->
-                <div id="advancedFiltersRow" class="row g-2 d-none d-md-flex">
-                    <div class="col-12 col-sm-6 col-md-3">
-                        <label for="statusFilter" class="form-label tl-filter-label">Estatus</label>
-                        <select id="statusFilter" class="form-select tl-select rounded-pill">
-                            <option value="todos">Todos los estatus</option>
-                            <option value="activos">En funciones</option>
-                            <option value="historicos">Histórico</option>
-                        </select>
-                    </div>
-                    <div class="col-12 col-sm-6 col-md-3">
-                        <label for="stateFilter" class="form-label tl-filter-label">Entidad federativa</label>
-                        <select id="stateFilter" class="form-select tl-select rounded-pill">
-                            <option value="todos">Todas las entidades (32)</option>
-                        </select>
-                    </div>
-                    <div class="col-12 col-sm-6 col-md-3">
-                        <label for="partyFilter" class="form-label tl-filter-label">Fuerza política</label>
-                        <select id="partyFilter" class="form-select tl-select rounded-pill">
-                            <option value="todos">Todos los partidos</option>
-                        </select>
-                    </div>
-                    <div class="col-12 col-sm-6 col-md-3">
-                        <label for="sortSelect" class="form-label tl-filter-label">Ordenar por</label>
-                        <select id="sortSelect" class="form-select tl-select rounded-pill">
-                            <option value="relevancia">En funciones primero (A-Z)</option>
-                            <option value="nombre_asc">Nombre (A-Z)</option>
-                            <option value="nombre_desc">Nombre (Z-A)</option>
-                            <option value="estado_asc">Entidad (A-Z)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Barra de Filtros Activos -->
-                <div id="activeFiltersBar" class="pt-3 mt-3 border-top tl-border d-flex flex-wrap align-items-center justify-content-between gap-2" hidden>
-                    <div id="activeFiltersChips" class="d-flex flex-wrap align-items-center gap-2"></div>
-                    <button type="button" id="btnResetAllFilters" class="btn btn-sm tl-btn-ghost rounded-pill px-3 btn-touch">
-                        <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Limpiar todo
-                    </button>
-                </div>
-            </div>
-
-            <!-- Barra de Resultados, Vista y Exportación -->
-            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2 small">
-                <div class="d-flex flex-wrap align-items-center gap-2" aria-live="polite">
-                    <span id="resultCount" class="fw-semibold tl-result-count">Cargando catálogo oficial...</span>
-                    <span id="latencyStat" class="badge tl-latency-badge rounded-pill px-3 py-1">
-                        Latencia: <strong class="text-success">0 ms</strong>
-                    </span>
-                </div>
-
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                    <div class="btn-group tl-view-switch" role="group" aria-label="Cambiar modo de vista">
-                        <button type="button" id="btnViewCards" class="btn btn-sm tl-view-btn active btn-touch" aria-pressed="true" title="Vista en tarjetas">
-                            <i class="bi bi-grid-fill" aria-hidden="true"></i>
-                            <span class="d-none d-sm-inline ms-1">Tarjetas</span>
-                        </button>
-                        <button type="button" id="btnViewList" class="btn btn-sm tl-view-btn btn-touch" aria-pressed="false" title="Vista en lista compacta">
-                            <i class="bi bi-list-ul" aria-hidden="true"></i>
-                            <span class="d-none d-sm-inline ms-1">Lista</span>
-                        </button>
-                    </div>
-
-                    <button type="button" id="btnExportCSV" class="btn btn-sm tl-btn-secondary rounded-pill px-3 d-inline-flex align-items-center gap-1 btn-touch" title="Descargar resultados actuales en formato CSV para Excel">
-                        <i class="bi bi-file-earmark-spreadsheet text-success" aria-hidden="true"></i>
-                        <span>CSV</span>
-                    </button>
-                    <button type="button" id="btnExportJSON" class="btn btn-sm tl-btn-secondary rounded-pill px-3 d-inline-flex align-items-center gap-1 btn-touch" title="Descargar resultados actuales en formato JSON de datos abiertos">
-                        <i class="bi bi-filetype-json text-primary" aria-hidden="true"></i>
-                        <span>JSON</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Rejilla / Lista Reactiva de Representantes -->
-            <div id="resultsGrid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3">
-                <div class="col-12 tl-grid-full visually-hidden" role="status">Cargando catálogo cívico nacional...</div>
-                <div class="col"><div class="skeleton-card" aria-hidden="true"><div class="skeleton-line w-50 mb-3"></div><div class="d-flex align-items-center gap-3"><div class="skeleton-circle"></div><div class="flex-grow-1"><div class="skeleton-line w-75 mb-2"></div><div class="skeleton-line w-50"></div></div></div><div class="skeleton-line w-100 mt-3"></div></div></div>
-                <div class="col"><div class="skeleton-card" aria-hidden="true"><div class="skeleton-line w-50 mb-3"></div><div class="d-flex align-items-center gap-3"><div class="skeleton-circle"></div><div class="flex-grow-1"><div class="skeleton-line w-75 mb-2"></div><div class="skeleton-line w-50"></div></div></div><div class="skeleton-line w-100 mt-3"></div></div></div>
-                <div class="col d-none d-sm-block"><div class="skeleton-card" aria-hidden="true"><div class="skeleton-line w-50 mb-3"></div><div class="d-flex align-items-center gap-3"><div class="skeleton-circle"></div><div class="flex-grow-1"><div class="skeleton-line w-75 mb-2"></div><div class="skeleton-line w-50"></div></div></div><div class="skeleton-line w-100 mt-3"></div></div></div>
-                <div class="col d-none d-xl-block"><div class="skeleton-card" aria-hidden="true"><div class="skeleton-line w-50 mb-3"></div><div class="d-flex align-items-center gap-3"><div class="skeleton-circle"></div><div class="flex-grow-1"><div class="skeleton-line w-75 mb-2"></div><div class="skeleton-line w-50"></div></div></div><div class="skeleton-line w-100 mt-3"></div></div></div>
-            </div>
-
-            <div id="resultsFooter" class="text-center pt-4 pb-2"></div>
-        </section>
+            </section>
+        </div>
     </main>
 
-    <!-- Botón Volver Arriba -->
-    <button type="button" id="btnTop" class="btn-top" title="Volver arriba" aria-label="Volver arriba">
-        <i class="bi bi-arrow-up" aria-hidden="true"></i>
-    </button>
-
-    <!-- Región de Notificaciones Toast Accesibles -->
-    <div id="liveToastRegion" class="tl-toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
-
-    <!-- Modal Centro de Descargas -->
-    <div class="modal fade" id="downloadsModal" tabindex="-1" aria-labelledby="downloadsModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content rounded-4 border-0 shadow-lg">
-                <div class="modal-header border-bottom pb-3">
-                    <h2 class="h5 modal-title fw-bold d-flex align-items-center gap-2" id="downloadsModalLabel">
-                        <i class="bi bi-cloud-arrow-down-fill text-primary" aria-hidden="true"></i>
-                        <span>Centro de Descargas Cívicas</span>
-                    </h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                </div>
-                <div class="modal-body p-4 small">
-                    <p class="text-secondary mb-3">
-                        Esta aplicación web PWA funciona en navegador y sin conexión tras la primera visita. Puedes descargar el catálogo íntegro, exportar tu vista filtrada o probar los clientes nativos en fase <strong>Alpha</strong>:
+    <footer class="tl-footer" role="contentinfo">
+        <div class="tl-container">
+            <div class="tl-footer-grid">
+                <div>
+                    <div class="tl-footer-logo-row">
+                        <img src="./assets/img/tecolote.svg" alt="Tecolote de Proyecto Tlatoa" width="26" height="26">
+                        <strong class="tl-editorial-title">Proyecto Tlatoa</strong>
+                    </div>
+                    <p class="tl-footer-desc">
+                        Observatorio ciudadano independiente y neutral de datos abiertos sobre el poder público en México. Cero rastreadores, cero cookies comerciales.
                     </p>
-                    <div class="d-flex flex-column gap-2 mb-3">
-                        <a href="./data/search_index.json" download="tlatoa_search_index.json" class="tl-download-item d-flex align-items-center justify-content-between p-3 rounded-3 text-decoration-none">
-                            <div class="d-flex align-items-center gap-3">
-                                <i class="bi bi-filetype-json fs-3 text-accessible-warning" aria-hidden="true"></i>
-                                <div>
-                                    <div class="fw-bold">Catálogo Completo JSON Offline</div>
-                                    <div id="downloadCatalogMeta" class="text-secondary small">Registro consolidado con enlaces oficiales .gob.mx</div>
-                                </div>
-                            </div>
-                            <i class="bi bi-download text-primary fs-5" aria-hidden="true"></i>
-                        </a>
-
-                        <a href="https://github.com/Proyecto-Tlatoa/proyecto-tlatoa/releases" target="_blank" rel="noopener noreferrer" class="tl-download-item d-flex align-items-center justify-content-between p-3 rounded-3 text-decoration-none">
-                            <div class="d-flex align-items-center gap-3">
-                                <i class="bi bi-android2 fs-3 text-success" aria-hidden="true"></i>
-                                <div>
-                                    <div class="fw-bold">Android APK <span class="badge bg-warning-subtle text-dark border ms-1">Alpha</span></div>
-                                    <div class="text-secondary small">Compilación experimental offline en pruebas</div>
-                                </div>
-                            </div>
-                            <i class="bi bi-box-arrow-up-right text-primary" aria-hidden="true"></i>
-                        </a>
-
-                        <a href="https://github.com/Proyecto-Tlatoa/proyecto-tlatoa/releases" target="_blank" rel="noopener noreferrer" class="tl-download-item d-flex align-items-center justify-content-between p-3 rounded-3 text-decoration-none">
-                            <div class="d-flex align-items-center gap-3">
-                                <i class="bi bi-laptop fs-3 text-primary" aria-hidden="true"></i>
-                                <div>
-                                    <div class="fw-bold">App de Escritorio <span class="badge bg-warning-subtle text-dark border ms-1">Alpha</span></div>
-                                    <div class="text-secondary small">Binarios experimentales para Windows, Linux y macOS</div>
-                                </div>
-                            </div>
-                            <i class="bi bi-box-arrow-up-right text-primary" aria-hidden="true"></i>
-                        </a>
-                    </div>
-
-                    <div class="p-3 rounded-3 tl-info-callout">
-                        <div class="fw-bold mb-1"><i class="bi bi-phone me-1 text-primary" aria-hidden="true"></i>Instalar como App (PWA)</div>
-                        <p class="text-secondary mb-0">
-                            En Chrome, Edge o Safari móvil abre el menú del navegador y elige <strong>“Instalar aplicación”</strong> o <strong>“Agregar a pantalla de inicio”</strong> para consultar sin internet.
-                        </p>
-                    </div>
-                </div>
-                <div class="modal-footer border-0 pt-0 px-4 pb-4">
-                    <button type="button" class="btn tl-btn-secondary rounded-pill px-4 small w-100 btn-touch" data-bs-dismiss="modal">Cerrar</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Metodología y Fuentes -->
-    <div class="modal fade" id="methodologyModal" tabindex="-1" aria-labelledby="methodologyModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
-            <div class="modal-content rounded-4 border-0 shadow-lg">
-                <div class="modal-header border-bottom pb-3">
-                    <h2 class="h5 modal-title fw-bold d-flex align-items-center gap-2" id="methodologyModalLabel">
-                        <i class="bi bi-shield-check text-success" aria-hidden="true"></i>
-                        <span>Metodología, Neutralidad y Fuentes</span>
-                    </h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                </div>
-                <div class="modal-body p-4 small">
-                    <div class="row g-3">
-                        <div class="col-12 col-md-6">
-                            <div class="p-3 rounded-3 tl-surface-alt h-100">
-                                <h3 class="h6 fw-bold mb-2"><i class="bi bi-balance-scale text-primary me-1" aria-hidden="true"></i>Neutralidad fáctica estricta</h3>
-                                <p class="text-secondary mb-0">
-                                    Proyecto Tlatoa presenta únicamente datos públicos oficiales sin adjetivos editoriales, calificaciones subjetivas ni inferencias partidistas. Cuando un dato no consta en fuentes primarias, se reporta explícitamente como <em>Sin datos</em>.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="col-12 col-md-6">
-                            <div class="p-3 rounded-3 tl-surface-alt h-100">
-                                <h3 class="h6 fw-bold mb-2"><i class="bi bi-lock text-success me-1" aria-hidden="true"></i>Privacidad y cero rastreo</h3>
-                                <p class="text-secondary mb-0">
-                                    Solo se documentan cargos y trayectorias públicas inherentes a la función gubernamental. Esta página estática no usa cookies comerciales, telemetría ni APIs externas de terceros.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="p-3 rounded-3 tl-surface-alt">
-                                <h3 class="h6 fw-bold mb-2"><i class="bi bi-bank2 text-primary me-1" aria-hidden="true"></i>Fuentes oficiales primarias</h3>
-                                <ul class="text-secondary mb-0 ps-3 d-flex flex-column gap-1">
-                                    <li><strong>SIL / SEGOB:</strong> Sistema de Información Legislativa de la Secretaría de Gobernación.</li>
-                                    <li><strong>Congreso de la Unión:</strong> Portales oficiales de la Cámara de Diputados y el Senado de la República.</li>
-                                    <li><strong>INE y OPLEs:</strong> Cómputos, constancias y directorios electorales oficiales.</li>
-                                    <li><strong>DOF y Congresos Locales:</strong> Bandos solemnes, gacetas y portales estatales de transparencia (.gob.mx).</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer border-0 pt-0 px-4 pb-4">
-                    <button type="button" class="btn btn-primary rounded-pill px-4 small btn-touch" data-bs-dismiss="modal">Entendido</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Detalle del Servidor Público -->
-    <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
-            <div class="modal-content rounded-4 border-0 shadow-lg">
-                <div class="modal-header border-bottom pb-2">
-                    <h2 id="detailModalLabel" class="h6 modal-title fw-bold text-truncate pe-2">Ficha de representante público</h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                </div>
-                <div class="modal-body px-4 py-3">
-                    <div id="modalPolHeader"></div>
-                    <div id="modalPolBody" class="mt-3"></div>
-                </div>
-                <div class="modal-footer border-top pt-3 px-4 pb-3">
-                    <button type="button" class="btn tl-btn-secondary rounded-pill px-4 small w-100 btn-touch" data-bs-dismiss="modal">Cerrar ficha</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Pie de Página -->
-    <footer class="tl-footer border-top pt-5 pb-4 mt-auto" role="contentinfo">
-        <div class="container-xxl px-3 px-xl-4">
-            <div class="row g-4 mb-4 text-start">
-                <div class="col-12 col-md-4">
-                    <a class="d-flex align-items-center gap-2 fw-bold text-decoration-none mb-2 tl-brand" href="./">
-                        <img src="./assets/img/tecolote.svg" alt="Tecolote de la Transparencia" width="30" height="30" class="tl-brand-logo">
-                        <span>Proyecto Tlatoa</span>
-                    </a>
-                    <div class="mb-2">
-                        <span class="badge tl-section-badge rounded-pill">Tecolote de la Transparencia</span>
-                    </div>
-                    <p class="text-secondary small mb-2 lh-base">
-                        Observatorio ciudadano independiente de datos abiertos sobre el poder público en México. Monitoreo y rendición de cuentas en las 32 entidades.
-                    </p>
-                    <div class="text-secondary small">
-                        Sin financiamiento gubernamental ni fines partidistas.
-                    </div>
                 </div>
 
-                <div class="col-6 col-md-3">
-                    <h2 class="fw-bold text-uppercase small mb-3 tl-footer-heading">Exploración Cívica</h2>
-                    <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
-                        <li><a href="#catalogo" data-quick-cat="presidente" class="tl-footer-link">Presidentes de México</a></li>
-                        <li><a href="#catalogo" data-quick-cat="gobernador" class="tl-footer-link">Gobernadores de los 32 Estados</a></li>
-                        <li><a href="#catalogo" data-quick-cat="alcalde" class="tl-footer-link">Alcaldes y Presidentes Municipales</a></li>
-                        <li><a href="#catalogo" data-quick-cat="senador" class="tl-footer-link">Senado de la República</a></li>
-                        <li><a href="#catalogo" data-quick-cat="diputado_federal" class="tl-footer-link">Cámara de Diputados Federal</a></li>
+                <div>
+                    <h2 class="tl-footer-heading">Secciones</h2>
+                    <ul class="tl-footer-list">
+                        <li><a href="#panorama" data-route="panorama">Panorama Nacional</a></li>
+                        <li><a href="#directorio" data-route="directorio">Directorio Nacional</a></li>
+                        <li><a href="#explorador" data-route="explorador">Explorador y Reportes</a></li>
+                        <li><a href="#presidentes" data-route="presidentes">Presidentes (1988–2030)</a></li>
+                        <li><a href="#comisiones" data-route="comisiones">Comisiones Legislativas</a></li>
+                        <li><a href="#estudios" data-route="estudios">Escolaridad</a></li>
                     </ul>
                 </div>
 
-                <div class="col-6 col-md-2">
-                    <h2 class="fw-bold text-uppercase small mb-3 tl-footer-heading">Fuentes Primarias</h2>
-                    <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
-                        <li><a href="https://sil.gobernacion.gob.mx" target="_blank" rel="noopener noreferrer" class="tl-footer-link">SEGOB &bull; SIL <span class="visually-hidden">(se abre en pestaña nueva)</span>↗</a></li>
-                        <li><a href="https://www.diputados.gob.mx" target="_blank" rel="noopener noreferrer" class="tl-footer-link">Diputados <span class="visually-hidden">(se abre en pestaña nueva)</span>↗</a></li>
-                        <li><a href="https://www.senado.gob.mx" target="_blank" rel="noopener noreferrer" class="tl-footer-link">Senado <span class="visually-hidden">(se abre en pestaña nueva)</span>↗</a></li>
-                        <li><a href="https://www.ine.mx" target="_blank" rel="noopener noreferrer" class="tl-footer-link">INE Oficial <span class="visually-hidden">(se abre en pestaña nueva)</span>↗</a></li>
-                        <li><a href="https://dof.gob.mx" target="_blank" rel="noopener noreferrer" class="tl-footer-link">DOF Oficial <span class="visually-hidden">(se abre en pestaña nueva)</span>↗</a></li>
+                <div>
+                    <h2 class="tl-footer-heading">Fuentes Oficiales</h2>
+                    <ul class="tl-footer-list">
+                        <li><a href="https://sil.gobernacion.gob.mx" target="_blank" rel="noopener noreferrer">SEGOB · SIL</a></li>
+                        <li><a href="https://www.diputados.gob.mx" target="_blank" rel="noopener noreferrer">Cámara de Diputados</a></li>
+                        <li><a href="https://www.senado.gob.mx" target="_blank" rel="noopener noreferrer">Senado de la República</a></li>
+                        <li><a href="https://www.ine.mx" target="_blank" rel="noopener noreferrer">Instituto Nacional Electoral</a></li>
+                        <li><a href="https://www.dof.gob.mx" target="_blank" rel="noopener noreferrer">Diario Oficial (DOF)</a></li>
                     </ul>
                 </div>
 
-                <div class="col-12 col-md-3">
-                    <h2 class="fw-bold text-uppercase small mb-3 tl-footer-heading">Soberanía de Datos</h2>
-                    <p class="text-secondary small mb-3 lh-base">
-                        100% estático, cero rastreadores, cero cookies comerciales. Software libre bajo licencia <a href="https://github.com/Proyecto-Tlatoa/proyecto-tlatoa/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="text-primary text-decoration-none">GNU AGPL-3.0</a>.
-                    </p>
-                    <a href="https://github.com/Proyecto-Tlatoa/proyecto-tlatoa" target="_blank" rel="noopener noreferrer" class="btn btn-sm tl-github-btn rounded-pill px-3 small btn-touch">
-                        <i class="bi bi-star-fill text-warning me-1" aria-hidden="true"></i> Estrella en GitHub
-                    </a>
+                <div>
+                    <h2 class="tl-footer-heading">Transparencia</h2>
+                    <ul class="tl-footer-list">
+                        <li><a href="#metodologia" data-route="metodologia">Metodología y Neutralidad</a></li>
+                        <li><a href="#electoral" data-route="electoral">Auditoría de Actas</a></li>
+                        <li><button type="button" class="tl-link-btn" id="btnFooterDownloads">Exportar Datos Abiertos</button></li>
+                        <li><a href="https://github.com/Proyecto-Tlatoa/proyecto-tlatoa/issues/new?title=Imprecisi%C3%B3n%20de%20datos%20en%20Proyecto%20Tlatoa" target="_blank" rel="noopener noreferrer">Reportar imprecisión de datos</a></li>
+                        <li><a href="https://github.com/Proyecto-Tlatoa/proyecto-tlatoa" target="_blank" rel="noopener noreferrer">Código Abierto (AGPL-3.0)</a></li>
+                    </ul>
                 </div>
             </div>
 
-            <div class="border-top tl-border pt-3 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small text-secondary">
-                <div>&copy; 2026 Proyecto Tlatoa &bull; Observatorio Ciudadano de Datos Abiertos</div>
-                <div class="d-flex flex-wrap gap-3">
-                    <span><i class="bi bi-shield-check text-success me-1" aria-hidden="true"></i>100% Fuentes Oficiales</span>
-                    <span><i class="bi bi-code-slash text-primary me-1" aria-hidden="true"></i>Open Source</span>
-                </div>
+            <div class="tl-footer-bottom">
+                <span>Proyecto Tlatoa · Periodismo de datos y observatorio cívico de México</span>
+                <span>100% sin dependencias externas · WCAG AA</span>
             </div>
         </div>
     </footer>
 
-    <script src="./assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="./assets/js/photos.js"></script>
-    <script src="./assets/js/export.js"></script>
-    <script src="./assets/js/map.js"></script>
-    <script src="./assets/js/app.js"></script>
+    <dialog id="detailDialog" class="tl-dialog tl-drawer" aria-labelledby="detailDialogTitle">
+        <div class="tl-dialog-header">
+            <div>
+                <span id="detailDialogKicker" class="tl-kicker">Expediente Oficial</span>
+                <h2 id="detailDialogTitle" class="tl-dialog-title">Detalle</h2>
+            </div>
+            <button type="button" class="tl-icon-btn" data-close-dialog="detailDialog" aria-label="Cerrar detalle">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+        </div>
+        <div id="detailDialogBody" class="tl-dialog-body"></div>
+        <div id="detailDialogFooter" class="tl-dialog-footer"></div>
+    </dialog>
+
+    <dialog id="spotlightDialog" class="tl-dialog tl-dialog-search" aria-labelledby="spotlightTitle">
+        <div class="tl-dialog-header">
+            <div>
+                <span class="tl-kicker">Búsqueda Universal</span>
+                <h2 id="spotlightTitle" class="tl-dialog-title">Buscar representante, partido o estado</h2>
+            </div>
+            <button type="button" class="tl-icon-btn" data-close-dialog="spotlightDialog" aria-label="Cerrar buscador rápido">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="tl-dialog-body">
+            <label for="spotlightInput" class="tl-sr-only">Nombre, cargo, entidad o partido</label>
+            <input id="spotlightInput" type="search" class="tl-input" placeholder="Escribe al menos 2 caracteres (ej. Sheinbaum, Jalisco, Morena)..." autocomplete="off">
+            <div id="spotlightResults" class="tl-spotlight-results" role="listbox" aria-label="Resultados de búsqueda rápida"></div>
+        </div>
+    </dialog>
+
+    <dialog id="reportDialog" class="tl-dialog" aria-labelledby="reportDialogTitle">
+        <div class="tl-dialog-header">
+            <div>
+                <span class="tl-kicker">Auditoría Cívica</span>
+                <h2 id="reportDialogTitle" class="tl-dialog-title">Reportar anomalía o dato desactualizado</h2>
+            </div>
+            <button type="button" class="tl-icon-btn" data-close-dialog="reportDialog" aria-label="Cerrar formulario de reporte">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+        </div>
+        <div id="reportDialogBody" class="tl-dialog-body"></div>
+    </dialog>
+
+    <dialog id="downloadsDialog" class="tl-dialog" aria-labelledby="downloadsDialogTitle">
+        <div class="tl-dialog-header">
+            <div>
+                <span class="tl-kicker">Datos Abiertos</span>
+                <h2 id="downloadsDialogTitle" class="tl-dialog-title">Descargas y exportación ciudadana</h2>
+            </div>
+            <button type="button" class="tl-icon-btn" data-close-dialog="downloadsDialog" aria-label="Cerrar descargas">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+        </div>
+        <div id="downloadsDialogBody" class="tl-dialog-body"></div>
+    </dialog>
+
+    <div id="liveToastRegion" class="tl-toast-region" aria-live="polite" aria-atomic="true"></div>
+    <button type="button" id="btnBackToTop" class="tl-back-top" hidden aria-label="Volver arriba">↑ Arriba</button>
+
+    <script src="./assets/js/ui/icons.js"></script>
+    <script src="./assets/js/ui/utils.js"></script>
+    <script src="./assets/js/ui/charts.js"></script>
+    <script src="../assets/js/adapters/static-adapter.js"></script>
+    <script src="./assets/js/ui/dialogs.js"></script>
+    <script src="./assets/js/ui/map-view.js"></script>
+    <script src="./assets/js/ui/catalog-view.js"></script>
+    <script src="./assets/js/ui/explorador-view.js"></script>
+    <script src="./assets/js/ui/sections-view.js"></script>
+    <script src="./assets/js/ui/portal-app.js"></script>
 </body>
 </html>

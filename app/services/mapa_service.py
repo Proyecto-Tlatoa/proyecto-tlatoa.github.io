@@ -1,6 +1,7 @@
 """Servicio modular de capas del mapa interactivo, estados y radiografía 360°."""
 
 import json
+from datetime import datetime, timezone
 from typing import Any, Dict, List
 
 from app.services.catalog_sources import LEGISLATURAS_CATALOG, build_estados_base
@@ -220,3 +221,91 @@ def get_resumen_360_estados(legislatura: int = 66) -> Dict[str, Dict[str, Any]]:
             "federal_url": f"/estados/{slug}",
         }
     return resumen
+
+
+def get_resumen_nacional(legislatura: int = 66) -> Dict[str, Any]:
+    """Calcula métricas nacionales agregadas (<5ms) para portada y radiografía editorial."""
+    target_leg = legislatura if legislatura in LEGISLATURAS_CATALOG else 66
+    cat_labels = {
+        "alcalde": "Alcaldías y Municipios",
+        "diputado_local": "Congresos Locales",
+        "diputado_federal": "Diputaciones Federales",
+        "senador": "Senadurías",
+        "gobernador": "Gobernaturas",
+        "presidente": "Presidencia",
+    }
+    with db_store.connect() as conn:
+        agg = conn.execute(
+            """
+            SELECT
+                COUNT(*) AS total,
+                COALESCE(SUM(CASE WHEN es_activo = 1 THEN 1 ELSE 0 END), 0) AS activos,
+                COALESCE(SUM(CASE WHEN fuente_url != '' THEN 1 ELSE 0 END), 0) AS con_fuente,
+                COALESCE(SUM(CASE WHEN grado_codigo != 'sin_registro' AND grado_codigo != '' THEN 1 ELSE 0 END), 0) AS con_grado,
+                COALESCE(SUM(CASE WHEN grado_codigo IN ('maestria', 'doctorado') THEN 1 ELSE 0 END), 0) AS posgrados,
+                COALESCE(SUM(CASE WHEN grado_codigo = 'licenciatura' THEN 1 ELSE 0 END), 0) AS licenciatura,
+                COALESCE(SUM(CASE WHEN grado_codigo IN ('trunca', 'preparatoria', 'basica', 'continua') THEN 1 ELSE 0 END), 0) AS media_trunca
+            FROM politicos
+            """
+        ).fetchone()
+        cat_rows = conn.execute(
+            "SELECT categoria, COUNT(*) AS cnt FROM politicos GROUP BY categoria ORDER BY cnt DESC"
+        ).fetchall()
+        party_rows = conn.execute(
+            "SELECT partido, COUNT(*) AS cnt FROM politicos WHERE es_activo = 1 GROUP BY partido ORDER BY cnt DESC LIMIT 7"
+        ).fetchall()
+        com_cnt = conn.execute(
+            "SELECT COUNT(*) FROM comisiones WHERE legislatura = ?",
+            (target_leg,),
+        ).fetchone()[0]
+
+    total = int(agg["total"] or 0)
+    activos = int(agg["activos"] or 0)
+    con_fuente = int(agg["con_fuente"] or 0)
+    con_grado = int(agg["con_grado"] or 0)
+    pos = int(agg["posgrados"] or 0)
+    lic = int(agg["licenciatura"] or 0)
+    med = int(agg["media_trunca"] or 0)
+    sin_reg = max(0, total - pos - lic - med)
+    denom = total or 1
+    act_denom = activos or 1
+
+    return {
+        "total_politicos": total,
+        "total_activos": activos,
+        "pct_activos": round((activos / denom) * 100, 1),
+        "con_fuente_oficial": con_fuente,
+        "pct_fuente_oficial": round((con_fuente / denom) * 100, 1),
+        "con_grado_academico": con_grado,
+        "pct_grado_academico": round((con_grado / denom) * 100, 1),
+        "total_comisiones": int(com_cnt or 0),
+        "entidades_cubiertas": 32,
+        "fecha_corte": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "por_categoria": [
+            {
+                "id": r["categoria"],
+                "label": cat_labels.get(r["categoria"], r["categoria"]),
+                "count": int(r["cnt"]),
+                "pct": round((int(r["cnt"]) / denom) * 100, 1),
+            }
+            for r in cat_rows
+        ],
+        "por_partido": [
+            {
+                "partido": r["partido"] or "Sin datos",
+                "count": int(r["cnt"]),
+                "pct": round((int(r["cnt"]) / act_denom) * 100, 1),
+            }
+            for r in party_rows
+        ],
+        "escolaridad": {
+            "posgrados": pos,
+            "pct_posgrados": round((pos / denom) * 100, 1),
+            "licenciatura": lic,
+            "pct_licenciatura": round((lic / denom) * 100, 1),
+            "media_trunca": med,
+            "pct_media_trunca": round((med / denom) * 100, 1),
+            "sin_registro": sin_reg,
+            "pct_sin_registro": round((sin_reg / denom) * 100, 1),
+        },
+    }
